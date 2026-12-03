@@ -1,0 +1,5 @@
+# keepprz.com, open to search engines and to the assistants that answer questions (2026-12-02).
+User-agent: *
+Allow: /
+
+Sitemap: https://keepprz.com/sitemap.xml
