@@ -22,13 +22,10 @@
 # "Access-Control-Allow-Origin: *" to every static file, which Netlify never did.
 /*
   Strict-Transport-Security: max-age=31536000
-  ! Access-Control-Allow-Origin
 
-# The pages.dev address is a second copy of the site: never let it be indexed.
-https://keepprz.pages.dev/*
-  X-Robots-Tag: noindex
-https://:branch.keepprz.pages.dev/*
-  X-Robots-Tag: noindex
+# The pages.dev noindex rules are NOT here (fixed 2026-12-04): Netlify cannot read a
+# rule that starts with a host, folds it into every path and sent "noindex" on all of
+# keepprz.com. cloudflare-build.sh adds them to _site/_headers, so only Cloudflare sees them.
 
 # Netlify sent JavaScript as UTF-8; Cloudflare sends no charset. These files hold non-ASCII text.
 /*.js

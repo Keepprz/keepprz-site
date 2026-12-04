@@ -1,5 +1,5 @@
 #!/bin/sh
-# cloudflare-build.sh — v01, 2026-11-22 (the move off Netlify)
+# cloudflare-build.sh — v02, 2026-12-04 (v01 2026-11-22, the move off Netlify; v02 adds the Cloudflare-only headers)
 #
 # keepprz.com is plain HTML with no build step. Netlify published the repo root
 # and hid its own files. Cloudflare Pages publishes every file in the output
@@ -15,4 +15,17 @@ for item in *; do
     *) cp -R "$item" _site/ ;;
   esac
 done
+# Cloudflare-only header rules (2026-12-04). Netlify misreads a host-prefixed rule and
+# "!" removals, so they live here, appended to the copy Cloudflare publishes.
+cat >> _site/_headers <<'HDR'
+
+/*
+  ! Access-Control-Allow-Origin
+
+# The pages.dev address is a second copy of the site: never let it be indexed.
+https://keepprz.pages.dev/*
+  X-Robots-Tag: noindex
+https://:branch.keepprz.pages.dev/*
+  X-Robots-Tag: noindex
+HDR
 echo "cloudflare-build: $(find _site -type f | wc -l | tr -d ' ') files in _site/"
