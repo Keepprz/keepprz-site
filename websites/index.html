@@ -47,9 +47,9 @@
      "name": "Keepprz",
      "item": "https://keepprz.com/"
     },
-    {
-     "@type": "ListItem",
-     "position": 2,
+    {"@type":"ListItem","position":2,"name":"Services","item":"https://keepprz.com/#services"},
+   {"@type": "ListItem",
+    "position": 3,
      "name": "Small business websites",
      "item": "https://keepprz.com/websites/"
     }
@@ -163,7 +163,7 @@
     <span class="eyebrow">The part most people miss</span>
     <h2>The shoot doesn't stop at one video.</h2>
     <p>While I'm at your place filming, I don't shoot one video's worth — I capture everything. The crew working, the machines running, the details customers never see. One day on-site can fill a library of clips.</p>
-    <p>That library is what feeds the posting machine on the <a class="ghost" href="/social/">Social page</a> — so the $5,000 doesn't just buy a website and a video. It buys the raw material your business can post from for months.</p>
+    <p>That library is what feeds the posting machine on the <a class="ghost" href="/social/">Video page</a> — so the $5,000 doesn't just buy a website and a video. It buys the raw material your business can post from for months.</p>
   </div>
 </section>
 
@@ -343,23 +343,6 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ path: location.pathname, referrer: document.referrer, search: location.search }),
-        keepalive: true,
-      }).catch(function () {});
-    } catch (e) {}
-  })();
-</script>
-</body> on every page.
-     Static HTML sites: paste into each page, or into the shared header/footer include.
-     Astro/Vite/11ty: paste once into the base layout.
-     Wrapped in try/catch so it can never affect the page. No cookies, no IDs. -->
-<script>
-  (function () {
-    try {
-      if (navigator.webdriver) return;
-      fetch('/api/hit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ path: location.pathname, referrer: document.referrer }),
         keepalive: true,
       }).catch(function () {});
     } catch (e) {}
