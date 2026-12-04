@@ -4,3 +4,12 @@
 
 [build]
   functions = "netlify/functions"
+
+# 2026-12-04: every page's visit counter posts to /api/hit (the Cloudflare Pages address, beacon v3 data-hit).
+# On Netlify that address did not exist (404), so keepprz.com counted no visits. Rewrite it to the Netlify function.
+# Cloudflare ignores this file; there /functions/api/hit.js answers directly.
+[[redirects]]
+  from = "/api/hit"
+  to = "/.netlify/functions/hit"
+  status = 200
+  force = true
