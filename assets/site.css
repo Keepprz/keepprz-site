@@ -220,3 +220,4 @@ section[id]{scroll-margin-top:72px;}
 .crumbs a{text-decoration:none; border-bottom:1px solid var(--honey);}
 @media(max-width:900px){ .svc{grid-template-columns:1fr 1fr;} }
 @media(max-width:560px){ .svc{grid-template-columns:1fr;} }
+.row .img picture{height:100%;}
