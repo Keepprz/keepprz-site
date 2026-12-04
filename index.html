@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=2026-12-04c">
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-04d">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"ProfessionalService","@id":"https://keepprz.com/#business","name":"Keepprz","url":"https://keepprz.com/",
@@ -53,13 +53,26 @@
   </div>
 </header>
 
-<!-- HERO -->
+<!-- HERO = THE PROOF (Jason 2026-12-04: "my client comes up #1 on ChatGPT … have that highlighted instead of the small
+     business … a screenshot of them at the top with what I typed in … try it for yourself").
+     The screenshot is a real, unedited capture: ChatGPT temporary chat, 2026-12-04, typed "pre-built log cabin Idaho".
+     Record: /Users/jgd_mbp/Documents/STUDIO/hub/studio_ai-answer-raw/studio_ai-answer-raw_2026-12-04_chatgpt-log-cabin_v01.md
+     Re-capture it if Sticks & Stones ever stops coming up first — the claim must stay true. -->
 <div class="wrap">
-  <section class="hero">
+  <section class="hero proof-hero">
     <div>
-      <span class="pill">Custom tools for small businesses</span>
-      <h1>I built tools to run <span class="accent">my own</span> businesses. Now I build them for yours.</h1>
-      <p class="lead">Websites, automations, Google reviews, and <strong>the systems that answer your customers</strong>, custom-built so your work takes less time and costs less.</p>
+      <span class="pill">Proof, not promises</span>
+      <h1>Ask ChatGPT for a log cabin in Idaho. <span class="accent">My client comes up first.</span></h1>
+      <p class="lead">I built the website for <strong>Sticks &amp; Stones</strong>, a log cabin maker in Shoshone, Idaho. Ask ChatGPT where to get a pre-built log cabin in Idaho, and theirs is the first name it gives.</p>
+      <div class="tryit">
+        <p class="tryit-label">Try it yourself, wherever you are. Type this into ChatGPT:</p>
+        <div class="tryit-box">
+          <span class="tryit-q">pre-built log cabin Idaho</span>
+          <button type="button" class="tryit-copy" data-copy="pre-built log cabin Idaho">Copy</button>
+        </div>
+        <a class="ghost" href="https://chatgpt.com/?q=pre-built%20log%20cabin%20Idaho" target="_blank" rel="noopener">Ask ChatGPT now ↗</a>
+      </div>
+      <p class="lead">I can do the same for your business: websites, Google reviews, automations and <strong>the systems that answer your customers</strong>.</p>
       <div class="cta-row">
         <a class="btn" href="tel:+18083491077">Call Jason — (808) 349-1077</a>
         <a class="ghost" href="/work/">See the work</a>
@@ -70,12 +83,16 @@
         <span><span class="dot"></span>I answer the phone</span>
       </div>
     </div>
-    <div class="media">
-      <picture>
-        <source srcset="/images/web/keepprz-jason-portrait-v02.webp" type="image/webp">
-        <img class="ph" src="/images/web/keepprz-jason-portrait-v02.jpg" alt="Jason Leue, founder of Keepprz">
-      </picture>
-    </div>
+    <figure class="proof-shot">
+      <div class="proof-frame">
+        <picture>
+          <source srcset="/images/web/keepprz-proof-chatgpt-log-cabin.webp" type="image/webp">
+          <img src="/images/web/keepprz-proof-chatgpt-log-cabin.jpg" width="803" height="900" alt="ChatGPT's answer to &quot;pre-built log cabin Idaho&quot;: 1. Sticks &amp; Stones, Best turnkey option, Shoshone, Idaho">
+        </picture>
+        <span class="proof-tag">← My client</span>
+      </div>
+      <figcaption>A real ChatGPT answer, December 4, 2026, typed into a fresh chat. Answers can differ from person to person.</figcaption>
+    </figure>
   </section>
 </div>
 
@@ -120,6 +137,11 @@
      Canonical text: /Users/jgd_mbp/Documents/STUDIO/md/keepprz/keepprz_brand_v01.md §6 -->
 <section>
   <div class="wrap manifesto">
+    <!-- 2026-12-04: the headshot moved here from the hero when the hero became the ChatGPT proof -->
+    <picture class="me">
+      <source srcset="/images/web/keepprz-jason-portrait-v02.webp" type="image/webp">
+      <img src="/images/web/keepprz-jason-portrait-v02.jpg" width="112" height="112" alt="Jason Leue, founder of Keepprz">
+    </picture>
     <span class="eyebrow">Built by an owner, for owners</span>
     <h2>I test everything on my own businesses first.</h2>
     <p class="kicker">So by the time I build a tool for you, I already know it works.</p>
@@ -361,6 +383,17 @@
       }).catch(function () {});
     } catch (e) {}
   })();
+</script>
+<!-- Copy button for the "try it yourself" phrase (2026-12-04) -->
+<script>
+document.querySelectorAll('.tryit-copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-copy');
+    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1800);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+    else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
+  });
+});
 </script>
 </body>
 </html>

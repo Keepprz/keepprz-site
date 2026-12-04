@@ -221,3 +221,30 @@ section[id]{scroll-margin-top:72px;}
 @media(max-width:900px){ .svc{grid-template-columns:1fr 1fr;} }
 @media(max-width:560px){ .svc{grid-template-columns:1fr;} }
 .row .img picture{height:100%;}
+
+/* Home hero = the ChatGPT proof (2026-12-04, Jason: "have that highlighted instead of the small business").
+   The screenshot is never edited: the "My client" tag sits ON TOP of it, outside the captured pixels. */
+.proof-hero h1{font-size:50px;}
+.tryit{background:#fff; border-radius:14px; padding:18px 20px 20px; margin:0 0 26px; max-width:470px; box-shadow:0 16px 44px -30px rgba(42,36,34,0.35);}
+.tryit-label{font-size:14.5px; color:var(--ink-soft); margin-bottom:10px;}
+.tryit-box{display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--cream); border:1.5px dashed rgba(42,36,34,0.25); border-radius:10px; padding:10px 10px 10px 16px; margin-bottom:14px;}
+.tryit-q{font-family:var(--serif); font-size:19px; font-weight:500; color:var(--ink);}
+.tryit-copy{flex:none; background:var(--ink); color:var(--cream); border:none; border-radius:7px; padding:8px 14px; font:500 13px var(--sans); cursor:pointer;}
+.tryit-copy:hover{background:var(--terracotta);}
+.proof-shot{margin:0;}
+.proof-frame{position:relative; border-radius:16px; overflow:visible; background:#fff; border:1px solid rgba(42,36,34,0.1); box-shadow:0 24px 60px -28px rgba(42,36,34,0.45); padding:10px;}
+.proof-frame img{display:block; width:100%; height:auto; border-radius:10px;}
+.proof-tag{position:absolute; left:55%; top:47.5%; background:var(--terracotta); color:var(--cream); font-size:14px; font-weight:600; padding:6px 12px; border-radius:20px; white-space:nowrap; box-shadow:0 8px 20px -8px rgba(153,60,29,0.6);}
+.proof-shot figcaption{font-size:13px; color:var(--ink-soft); margin-top:12px; text-align:center;}
+.manifesto .me{width:112px; height:112px; margin-bottom:18px;}
+.manifesto .me img{width:112px; height:112px; border-radius:50%; object-fit:cover; object-position:64% 42%; display:block; box-shadow:0 10px 30px -14px rgba(42,36,34,0.5);}
+/* phone/tablet: the screenshot moves up to sit right under the first paragraph (Jason: "a screenshot … at the top") */
+@media(max-width:900px){
+  .proof-hero h1{font-size:36px;} .tryit{max-width:none;}
+  .proof-hero{display:flex; flex-direction:column; align-items:stretch; gap:0;}
+  .proof-hero > div{display:contents;}
+  .proof-hero > div > *{order:3;}
+  .proof-hero .pill{order:1; align-self:flex-start;} .proof-hero h1{order:1;} .proof-hero h1 + .lead{order:1;}
+  .proof-shot{order:2; margin:0 0 30px;}
+}
+@media(max-width:560px){ .proof-tag{font-size:12px; padding:4px 9px;} .tryit-q{font-size:16px; white-space:nowrap;} .proof-frame{padding:6px;} }
