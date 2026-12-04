@@ -198,3 +198,25 @@ footer{background:var(--ink); color:var(--cream); padding:54px 0 40px;}
 section[id]{scroll-margin-top:72px;}
 @media(max-width:900px){ .fourup{grid-template-columns:1fr 1fr;} }
 @media(max-width:560px){ .fourup{grid-template-columns:1fr;} }
+
+/* Services grid + FAQ (2026-12-04, the six services: websites, Google Business Profile, Google reviews,
+   website chat + receptionist, custom CRM, automations) */
+.svc{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:40px;}
+.svc a{display:block; background:#fff; border-radius:16px; padding:26px 24px 24px; text-decoration:none; box-shadow:0 16px 44px -30px rgba(42,36,34,0.35); transition:transform .15s, box-shadow .15s;}
+.band .svc a{background:var(--cream);}
+.svc a:hover{transform:translateY(-3px); box-shadow:0 24px 54px -26px rgba(42,36,34,0.45);}
+.svc h3{font-size:21px; margin-bottom:8px;}
+.svc p{font-size:15px; color:var(--ink-soft); margin-bottom:14px;}
+.svc .go{font-size:14px; font-weight:600; color:var(--terracotta);}
+.faq{max-width:800px; margin:34px auto 0;}
+.faq details{background:#fff; border-radius:14px; padding:18px 22px; margin-bottom:12px;}
+.band .faq details{background:var(--cream);}
+.faq summary{font-family:var(--serif); font-size:19px; font-weight:500; cursor:pointer; list-style:none;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+"; float:right; color:var(--terracotta); font-weight:600;}
+.faq details[open] summary::after{content:"–";}
+.faq details p{font-size:16px; color:var(--ink-soft); margin-top:10px;}
+.crumbs{font-size:13px; color:var(--ink-soft); padding-top:22px;}
+.crumbs a{text-decoration:none; border-bottom:1px solid var(--honey);}
+@media(max-width:900px){ .svc{grid-template-columns:1fr 1fr;} }
+@media(max-width:560px){ .svc{grid-template-columns:1fr;} }

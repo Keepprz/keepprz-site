@@ -5,13 +5,11 @@
 /motion/*   /work/   301
 /motion     /work/   301
 
-# 2026-10-16 — TEMPORARY (302): the new home page links to /video/ and /automations/, which are not built yet.
-# Until they exist, send visitors to the closest live page. When /video/index.html and /automations/index.html
-# are created, the real files take over automatically (these rules are not forced) — then delete these lines.
+# 2026-10-16 — TEMPORARY (302): /video/ is not built; send visitors to the video page that exists (/social/).
+# 2026-12-04: /automations/ is now a real page, so its 302 to /about/ is gone (on Cloudflare Pages a
+# _redirects rule wins over a file, so the line had to go, not just be shadowed).
 /video/*        /social/   302
 /video          /social/   302
-/automations/*  /about/    302
-/automations    /about/    302
 
 # 2026-11-23 — Cloudflare Pages (the move off Netlify). Netlify answered /about.html with a 301 to /about/;
 # Cloudflare does not, so the old ".html" spelling of each section is redirected here by hand.

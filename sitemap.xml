@@ -2,18 +2,40 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://keepprz.com/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://keepprz.com/websites/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://keepprz.com/social/</loc>
+    <loc>https://keepprz.com/google-business-profile/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://keepprz.com/google-reviews/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://keepprz.com/receptionist/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://keepprz.com/crm/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://keepprz.com/automations/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://keepprz.com/work/</loc>
   </url>
   <url>
     <loc>https://keepprz.com/about/</loc>
+  </url>
+  <url>
+    <loc>https://keepprz.com/social/</loc>
   </url>
   <url>
     <loc>https://keepprz.com/str/</loc>
