@@ -17,10 +17,10 @@ for item in *; do
 done
 # Cloudflare-only header rules (2026-12-04). Netlify misreads a host-prefixed rule and
 # "!" removals, so they live here, appended to the copy Cloudflare publishes.
+# The "!" removal goes INSIDE the existing /* block: a second /* block replaces the first
+# on Cloudflare (it dropped Strict-Transport-Security, 2026-12-04).
+awk '{print} /^  Strict-Transport-Security:/{print "  ! Access-Control-Allow-Origin"}' _site/_headers > _site/_headers.tmp && mv _site/_headers.tmp _site/_headers
 cat >> _site/_headers <<'HDR'
-
-/*
-  ! Access-Control-Allow-Origin
 
 # The pages.dev address is a second copy of the site: never let it be indexed.
 https://keepprz.pages.dev/*
