@@ -4,8 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Media — Keepprz. A post every day. A lesson every day.</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://keepprz.com/social/">
 <meta name="description" content="Done-for-you social media: professional videos and photos from your business, posted every single day. $2,500/month, 30 posts a month — because posting daily finds what makes your phone ring, fast.">
+<meta property="og:title" content="Video — Keepprz">
+<meta property="og:description" content="Video of your real business, shot on-site and posted on a schedule.">
+<meta property="og:image" content="https://keepprz.com/images/web/keepprz-jason-portrait.jpg">
+<meta property="og:url" content="https://keepprz.com/social/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -161,7 +166,71 @@
   <div class="wrap copyright">© 2026 Keepprz. Custom tools for small businesses.</div>
 </footer>
 
-<!-- Pageview beacon. Paste immediately before </body> on every page.
+<!-- Pageview beacon + attribution memory. Paste immediately before </body> on every page.
+     Static HTML sites: paste into each page, or into the shared header/footer include.
+     Astro/Vite/11ty: paste once into the base layout.
+     Wrapped in try/catch so it can never affect the page.
+
+     v2 (2026-09-10, WORKFLOW-v01-attribution.md): besides the pageview it now
+       1. reads utm_source / utm_medium / utm_campaign / utm_content / utm_term / fbclid
+          off the landing URL and keeps them in localStorage for 7 days ("kz_attribution"),
+          so a ticket claimed three pages later still knows which link brought the visitor;
+       2. with no tag but an outside referrer, keeps that host instead ("came from instagram.com");
+       3. exposes window.KZ_ATTRIBUTION() — the signup code calls it and sends the object
+          with the ticket claim. The Meta cookies _fbp/_fbc are read at call time only.
+     Still no cookies of our own, no cross-site identity. The server keeps only the utm_*
+     keys of the landing (hit.mjs) — never the raw query string.
+
+     v3 (2026-11-16, WORKFLOW-v04-website-build.md — HOST is a setting): the endpoint is the
+     data-hit attribute on the <script> tag. The ONLY per-site change to this snippet:
+       HOST netlify   -> data-hit="/.netlify/functions/hit"   (as shipped)
+       HOST cloudflare-> data-hit="/api/hit"
+     Astro: write the tag as <script is:inline data-hit="..."> or Astro bundles it and the
+     setting is lost. No attribute at all falls back to window.KZ_HIT_URL, then the Netlify path. -->
+<script data-hit="/api/hit">
+  (function () {
+    var HIT = (document.currentScript && document.currentScript.getAttribute('data-hit')) ||
+              window.KZ_HIT_URL || '/.netlify/functions/hit';
+    try {
+      if (navigator.webdriver) return;
+      var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
+      var STORE = 'kz_attribution', DAY = 864e5, now = Date.now();
+      var q = new URLSearchParams(location.search), tag = {}, tagged = false;
+      KEYS.forEach(function (k) { var v = q.get(k); if (v) { tag[k] = String(v).slice(0, 200); tagged = true; } });
+      var self = location.hostname.replace(/^www\./, ''), refHost = null;
+      try { if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+      if (refHost === self) refHost = null;
+      var prev = null;
+      try { prev = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) {}
+      if (prev && (!prev.landed_at || now - Date.parse(prev.landed_at) > 7 * DAY)) prev = null;
+      if (tagged) {
+        tag.landed_at = new Date(now).toISOString();
+        tag.landing_path = location.pathname;
+        if (refHost) tag.referrer_host = refHost;
+        if (tag.fbclid) tag.fbc = 'fb.1.' + now + '.' + tag.fbclid;   // Meta's click-id cookie format
+        try { localStorage.setItem(STORE, JSON.stringify(tag)); } catch (e) {}
+        prev = tag;
+      } else if (!prev && refHost) {
+        prev = { referrer_host: refHost, landed_at: new Date(now).toISOString(), landing_path: location.pathname };
+        try { localStorage.setItem(STORE, JSON.stringify(prev)); } catch (e) {}
+      }
+      window.KZ_ATTRIBUTION = function () {
+        var a = {}, k;
+        for (k in (prev || {})) a[k] = prev[k];
+        var p = document.cookie.match(/(?:^|; )_fbp=([^;]+)/); if (p) a.fbp = p[1];
+        var c = document.cookie.match(/(?:^|; )_fbc=([^;]+)/); if (c && !a.fbc) a.fbc = c[1];
+        return a;
+      };
+      fetch(HIT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: location.pathname, referrer: document.referrer, search: location.search }),
+        keepalive: true,
+      }).catch(function () {});
+    } catch (e) {}
+  })();
+</script>
+</body> on every page.
      Static HTML sites: paste into each page, or into the shared header/footer include.
      Astro/Vite/11ty: paste once into the base layout.
      Wrapped in try/catch so it can never affect the page. No cookies, no IDs. -->
