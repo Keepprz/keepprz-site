@@ -22,5 +22,13 @@
 /data-deletion.html  /data-deletion/  301
 /docs.html           /docs/           301
 /capture.html        /capture/        301
-/demo.html           /demo/           301
-/demo-v1.html        /demo-v1/        301
+/demo.html           /str/            301
+/demo-v1.html        /str/            301
+
+# 2026-12-04 (Jason: "get rid of the direct booking demo"): the booking demo is off the site. Its files stay
+# in demo/ and demo-v1/ (nothing deleted); every demo address goes to the rental-owners page instead.
+# Cloudflare: a _redirects rule beats a file. Netlify: the same rule is forced in netlify.toml.
+/demo/*     /str/   301
+/demo       /str/   301
+/demo-v1/*  /str/   301
+/demo-v1    /str/   301

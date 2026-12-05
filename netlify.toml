@@ -13,3 +13,27 @@
   to = "/.netlify/functions/hit"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/demo"
+  to = "/str/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/demo/*"
+  to = "/str/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/demo-v1"
+  to = "/str/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/demo-v1/*"
+  to = "/str/"
+  status = 301
+  force = true
