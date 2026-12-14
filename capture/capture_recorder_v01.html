@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- capture_recorder_v01 · v1.2 2026-11-03 (a take counts as saved only once Jason says it arrived) · Talking-head recorder: one shot fitted to one white screen, front camera.
+<!-- capture_recorder_v01 · v1.3 2026-12-13 (sound: CLEAN by default = Safari's call processing off; a change of sound gets a NEW mic track, because Safari ignores
+     applyConstraints for it; a plugged-in mic is used when there is one; the mic line shows what Safari actually gave) ·
+     v1.2 2026-11-03 (a take counts as saved only once Jason says it arrived) · Talking-head recorder: one shot fitted to one white screen, front camera.
      The list: the highest capture_shotlist_vNN.json (named in capture_takes_v01.js). Tap a shot, the camera opens on its script; Record, Stop, Good, back to the
      list with the shot green. Green and the takes live on this phone (capture_takes_v01.js) until the list's
      Save button sends them to Photos, then the iPhone cable route takes them off the phone.
@@ -42,6 +44,8 @@
   .bar a, .link { font-size: 15px; background: none; border: 0; padding: 8px 0; min-height: 40px; font-weight: 500; text-decoration: underline; }
   .sound { display: flex; align-items: center; gap: 6px; }
   .chip { padding: 6px 10px; min-height: 36px; font-size: 13px; border-radius: 9px; border-color: var(--line); font-weight: 500; }
+  #micLine { font-size: 12px; line-height: 1.2; color: var(--muted); flex: none; min-height: 15px; }
+  #micLine.warn { color: var(--rec); }
   .chip[aria-pressed="true"] { background: var(--ink); color: var(--light); border-color: var(--ink); }
   #recBtn { background: var(--rec); border-color: var(--rec); color: #fff; font-size: 20px; min-height: 58px; flex: none; font-variant-numeric: tabular-nums; }
   video#playback { width: 100%; max-height: 50vh; background: #000; border-radius: 8px; }
@@ -74,6 +78,7 @@
     <button class="link" id="seeTakesBtn" hidden></button>
     <div class="sound" id="soundChips"></div>
   </div>
+  <p id="micLine"></p>
   <button id="recBtn" disabled>Record</button>
 </section>
 
@@ -102,10 +107,13 @@
 "use strict";
 const SIZE = { w: 3840, h: 2160, fps: 30 };
 const MBPS = 25;
+// v1.3: "Clean sound" (no processing, like the Camera app) is the default. "Call sound" is Safari's phone-call processing
+// (echo cancelling, noise gate, automatic volume): it pumps and sounds thin, which is why the takes sounded bad.
 const SOUNDS = [
-  { id: "Phone sound", processed: true },
-  { id: "Raw sound", processed: false },
+  { id: "Clean sound", processed: false },
+  { id: "Call sound", processed: true },
 ];
+const SOUND_KEY = "capture-sound-v13"; // a new key, so a phone that had "Phone sound" saved starts on Clean
 const MIME_CANDIDATES = ['video/mp4;codecs="avc1.640033,mp4a.40.2"', 'video/mp4;codecs="avc1.640028,mp4a.40.2"', "video/mp4", "video/webm"];
 
 const $ = (id) => document.getElementById(id);
@@ -117,7 +125,7 @@ const listLink = "/capture/#shot-" + encodeURIComponent(scriptId || "");
 const T = CaptureTakes;
 
 const S = { script: null, stream: null, video: null, audio: null, rec: null, wake: null, sound: SOUNDS[0], current: null, takes: [], selected: null };
-try { const kept = localStorage.getItem("capture-sound"); S.sound = SOUNDS.find((s) => s.id === kept) || SOUNDS[0]; } catch (e) {}
+try { const kept = localStorage.getItem(SOUND_KEY); S.sound = SOUNDS.find((s) => s.id === kept) || SOUNDS[0]; } catch (e) {}
 
 /* ---- fit the whole script on one screen ---- */
 function fitScript() {
@@ -148,10 +156,45 @@ function explain(e) {
 async function askWake() {
   try { if (navigator.wakeLock) S.wake = await navigator.wakeLock.request("screen"); } catch (e) {}
 }
+let MIC_ID = null; // a plugged-in or Bluetooth mic, when the phone has one
 const audioAsk = () => {
   const on = S.sound.processed;
-  return { channelCount: { ideal: 1 }, echoCancellation: on, noiseSuppression: on, autoGainControl: on };
+  const ask = { echoCancellation: on, noiseSuppression: on, autoGainControl: on, sampleRate: { ideal: 48000 } };
+  if (MIC_ID) ask.deviceId = { exact: MIC_ID };
+  return ask;
 };
+const BUILT_IN = /iphone|ipad|built-?in|default/i;
+async function findMic() {
+  try {
+    const ins = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput");
+    const ext = ins.find((d) => d.label && !BUILT_IN.test(d.label));
+    MIC_ID = ext ? ext.deviceId : null;
+  } catch (e) { MIC_ID = null; }
+}
+// What Safari really gave us, on screen, so a bad take can be traced to its setting.
+function renderMic() {
+  const line = $("micLine");
+  if (!S.audio) { line.textContent = ""; return; }
+  const g = S.audio.getSettings ? S.audio.getSettings() : {};
+  const processing = g.echoCancellation === true || g.noiseSuppression === true || g.autoGainControl === true;
+  const name = S.audio.label || "microphone";
+  const wanted = S.sound.processed;
+  line.textContent = `Mic: ${name} · ${processing ? "call processing ON" : "clean (no processing)"}` + (g.sampleRate ? ` · ${Math.round(g.sampleRate / 1000)} kHz` : "");
+  line.className = processing !== wanted && g.echoCancellation !== undefined ? "warn" : "";
+}
+// Safari does not change its processing on a live track, so a new setting means a NEW mic track.
+async function swapMic() {
+  if (!S.stream) return;
+  try {
+    const fresh = (await navigator.mediaDevices.getUserMedia({ audio: audioAsk() })).getAudioTracks()[0];
+    if (S.audio) { S.stream.removeTrack(S.audio); S.audio.stop(); }
+    S.stream.addTrack(fresh);
+    S.audio = fresh;
+  } catch (e) {
+    try { await S.audio.applyConstraints(audioAsk()); } catch (e2) {}
+  }
+  renderMic();
+}
 
 function renderSound() {
   const host = $("soundChips");
@@ -163,9 +206,11 @@ function renderSound() {
     b.setAttribute("aria-pressed", String(s === S.sound));
     b.onclick = async () => {
       S.sound = s;
-      try { localStorage.setItem("capture-sound", s.id); } catch (e) {}
+      try { localStorage.setItem(SOUND_KEY, s.id); } catch (e) {}
       renderSound();
-      if (S.audio) { try { await S.audio.applyConstraints(audioAsk()); } catch (e) {} }
+      $("recBtn").disabled = true;
+      await swapMic();
+      $("recBtn").disabled = false;
     };
     host.appendChild(b);
   });
@@ -180,9 +225,22 @@ async function startCamera() {
       video: { facingMode: "user", width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } },
       audio: audioAsk(),
     });
-  } catch (e) { return fail(explain(e)); }
+  } catch (e) {
+    if (!MIC_ID) return fail(explain(e));
+    MIC_ID = null; // the plugged-in mic is gone: fall back to the phone's own
+    try {
+      S.stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user", width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } },
+        audio: audioAsk(),
+      });
+    } catch (e2) { return fail(explain(e2)); }
+  }
   S.video = S.stream.getVideoTracks()[0];
   S.audio = S.stream.getAudioTracks()[0];
+  // Device names are only readable after permission: if a plugged-in mic is there, switch to it now.
+  const hadMic = MIC_ID;
+  await findMic();
+  if (MIC_ID && MIC_ID !== hadMic) await swapMic();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} // ask Safari not to clear the takes
   show("recView");
   $("controlsBar").style.visibility = "";
@@ -192,6 +250,7 @@ async function startCamera() {
   $("seeTakesBtn").hidden = !earlier.length;
   $("seeTakesBtn").textContent = earlier.length === 1 ? "1 take" : `${earlier.length} takes`;
   renderSound();
+  renderMic();
   fitScript();
   const v = $("preview");
   v.srcObject = S.stream;
