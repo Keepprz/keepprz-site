@@ -11,7 +11,7 @@ rm -rf _site
 mkdir _site
 for item in *; do
   case "$item" in
-    _site|functions|lib|netlify|netlify.toml|wrangler.toml|cloudflare-build.sh|_to_delete|_mockups|node_modules) ;;
+    _site|functions|lib|netlify|netlify.toml|wrangler.toml|cloudflare-build.sh|_to_delete|_mockups|node_modules|supabase-functions) ;;
     *) cp -R "$item" _site/ ;;
   esac
 done

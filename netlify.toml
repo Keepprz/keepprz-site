@@ -37,3 +37,10 @@
   to = "/str/"
   status = 301
   force = true
+
+# 2026-12-17: the Supabase edge function's master source lives in the repo (supabase-functions/), never on the site.
+[[redirects]]
+  from = "/supabase-functions/*"
+  to = "/404.html"
+  status = 404
+  force = true
