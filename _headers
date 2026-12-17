@@ -11,6 +11,11 @@
 /docs/*
   X-Robots-Tag: noindex, nofollow
 
+# /reviews/<business>/ are one-owner guide pages reached from the QR code on the back of a review card
+# (added 2026-12-16). Public to anyone with the address, never listed in search.
+/reviews/*
+  X-Robots-Tag: noindex, nofollow
+
 # Netlify serves .md as text/markdown, which Chrome downloads instead of showing.
 # Forcing text/plain makes the docs open in the browser for a human and read
 # identically for an agent fetching them.
